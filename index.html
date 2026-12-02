@@ -536,14 +536,11 @@ const CONFIG = {
                 let targetPos, targetScale = 2.0; 
                 
                 if (currentState === STATE.ZOOM && idx === zoomTargetIndex) {
-                    // 放大并完整居中：固定距离，按屏幕可视范围反算缩放，保证整张照片都放得下
+                    // 放大到原大小的 2 倍，并居中呈现在镜头正前方
                     const pw = (mesh.geometry.parameters && mesh.geometry.parameters.width) || 4;
                     const ph = (mesh.geometry.parameters && mesh.geometry.parameters.height) || 4;
                     const dist = 45;
-                    const vFov = THREE.MathUtils.degToRad(camera.fov);
-                    const visH = 2 * dist * Math.tan(vFov / 2);
-                    const visW = visH * camera.aspect;
-                    targetScale = Math.min((visH * 0.85) / ph, (visW * 0.85) / pw);
+                    targetScale = 4.0;   // 原大小 2.0 × 2 = 4.0
 
                     const camFront = new THREE.Vector3(0, 0, dist);   // 相机空间 -> 正中
                     camFront.applyMatrix4(camera.matrixWorld);        // 世界空间
