@@ -539,8 +539,13 @@ const CONFIG = {
                     // 放大到原大小的 2 倍，并居中呈现在镜头正前方
                     const pw = (mesh.geometry.parameters && mesh.geometry.parameters.width) || 4;
                     const ph = (mesh.geometry.parameters && mesh.geometry.parameters.height) || 4;
-                    const dist = 45;
-                    targetScale = 4.0;   // 原大小 2.0 × 2 = 4.0
+                    targetScale = 4.0;                       // 原大小 2.0 × 2
+                    const f = 0.45;                          // 目标：占屏幕约 45%
+                    const k = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+                    const dist = Math.max(
+                        (ph * targetScale) / (f * k),
+                        (pw * targetScale) / (f * k * camera.aspect)
+                    );
 
                     const camFront = new THREE.Vector3(0, 0, dist);   // 相机空间 -> 正中
                     camFront.applyMatrix4(camera.matrixWorld);        // 世界空间
