@@ -547,7 +547,7 @@ const CONFIG = {
                         (pw * targetScale) / (f * k * camera.aspect)
                     );
 
-                    const camFront = new THREE.Vector3(0, 0, dist);   // 相机空间 -> 正中
+                    const camFront = new THREE.Vector3(0, 0, -dist);  // 相机空间 -Z 才是前方
                     camFront.applyMatrix4(camera.matrixWorld);        // 世界空间
                     targetPos = mainGroup.worldToLocal(camFront);     // 局部空间
 
